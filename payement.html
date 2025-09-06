@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="logo_lotus-removebg-preview.png">
+    <title>Payment</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <style>
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8f9fa; 
+    margin: 0;
+    padding: 20px;
+}
+
+.card {
+    background: #ffffff; 
+    border-radius: 10px; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+    padding: 20px; 
+    max-width: 600px; 
+    margin: auto; 
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column; 
+}
+
+h3, h4 {
+    margin: 0 0 10px; 
+}
+
+.payment-icons {
+    margin-bottom: 20px;
+}
+
+.payment-icons img {
+    margin-right: 10px; 
+}
+
+form {
+    margin-bottom: 20px; 
+}
+
+label {
+    display: block; 
+    margin-bottom: 5px; 
+}
+
+input[type="text"] {
+    width: 100%; 
+    padding: 10px; 
+    margin-bottom: 15px; 
+    border: 1px solid #ccc; 
+    border-radius: 5px; 
+}
+
+.row {
+    display: flex; 
+    justify-content: space-between; 
+}
+
+.col {
+    flex: 1; 
+    margin-right: 10px; 
+}
+
+.col:last-child {
+    margin-right: 0; 
+}
+
+.order-summary {
+    margin-top: 20px; 
+}
+
+.summary-row {
+    display: flex; 
+    justify-content: space-between; 
+    margin-bottom: 10px; 
+}
+
+.btn {
+    background-color: #5cb85c; 
+    color: white; 
+    border: none; 
+    padding: 10px 20px; 
+    border-radius: 5px; 
+    cursor: pointer; 
+    transition: background-color 0.3s ease; 
+}
+
+.btn:hover {
+    background-color: #4cae4c; 
+}
+
+.text-muted {
+    color: #6c757d; 
+    text-align: center; 
+}
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <div class="card-body">
+            <h3>Payment</h3>
+            <div class="payment-icons">
+                <img src="https://img.icons8.com/color/48/000000/visa.png" alt="Visa"/>
+                <img src="https://img.icons8.com/color/48/000000/mastercard-logo.png" alt="MasterCard"/>
+                <img src="https://img.icons8.com/color/48/000000/maestro.png" alt="Maestro"/>
+            </div>
+            
+            <form>
+                <label>Cardholder's name:</label>
+                <input type="text" placeholder="Amina Jalouaja " required>
+                
+                <label>Card Number:</label>
+                <input type="text" placeholder="0000 0000 0000 0000" required>
+                
+                <div class="row">
+                    <div class="col">
+                        <label>Expiry date:</label>
+                        <input type="text" placeholder="YY/MM" required>
+                    </div>
+                    <div class="col">
+                        <label>CVV:</label>
+                        <input type="text" id="cvv" required>
+                    </div>
+                </div>
+                
+                <div>
+                    <input type="checkbox" id="save_card">
+                    <label for="save_card">Save card details to wallet</label>
+                </div>
+            </form>
+            
+            <div class="order-summary">
+                <h4>Order Summary</h4>
+                <p>0 items</p>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span>$0.00</span>
+                </div>
+                <div class="summary-row">
+                    <span>Delivery:</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row">
+                    <strong>Total to pay:</strong>
+                    <strong>$0.00</strong>
+                </div>
+                <a href="#"><u>Add promo code</u></a>
+                <button class="btn">Place order</button>
+                <p class="text-muted text-center">Complimentary Shipping & Returns</p>
+            </div>
+        </div>
+    </div>
+ 
+    
+
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+
+
+    <script>
+        // Simulate order info
+        const itemCount = 3;
+        const subtotal = 59.99;
+    
+        // Set order summary
+        document.querySelector('.order-summary p').textContent = `${itemCount} items`;
+        document.querySelectorAll('.summary-row span')[1].textContent = `$${subtotal.toFixed(2)}`;
+        document.querySelectorAll('.summary-row strong')[1].textContent = `$${subtotal.toFixed(2)}`;
+    
+        // Handle form submission
+        document.querySelector('.btn').addEventListener('click', function(event) {
+            event.preventDefault(); // prevent default form behavior
+    
+            const name = document.querySelector('input[placeholder="Amina Jalouaja "]').value.trim();
+            const cardNumber = document.querySelector('input[placeholder="0000 0000 0000 0000"]').value.replace(/\s/g, '');
+            const expiry = document.querySelector('input[placeholder="YY/MM"]').value.trim();
+            const cvv = document.getElementById('cvv').value.trim();
+    
+            if (!name || cardNumber.length !== 16 || !/^\d+$/.test(cardNumber)) {
+                alert('Please enter a valid 16-digit card number.');
+                return;
+            }
+    
+            if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+                alert('Please enter expiry date in YY/MM format.');
+                return;
+            }
+    
+            if (!/^\d{3}$/.test(cvv)) {
+                alert('Please enter a valid 3-digit CVV.');
+                return;
+            }
+    
+            alert(`Thank you, ${name}! Your order for $${subtotal.toFixed(2)} has been placed.`);
+        });
+    </script>
+    
+</body>
+</html>

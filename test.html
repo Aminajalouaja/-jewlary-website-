@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* Hamburger icon */
+        /* General Page Styling */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    font-size: 21px;
+    font-weight: 300;
+}
+body {
+    width: 100%;
+    background-attachment: fixed; 
+}
+
+header{
+     
+    background-image: url(amina_jalouaja_A_digital_illustration_shoot_from_a_profile_camera_0ee12d0d-3fdd-44b2-b969-41955d82af95.png);
+    background-repeat: no-repeat;
+    background-position: center;
+    image-rendering: crisp-edges;
+    width: 100%;
+    height: 100vh;
+    background-size: cover;
+   
+}
+header h1{
+position: absolute;
+    top: 200px;  
+    left: 30%;
+    transform: translateX(-50%);  
+    color: black; 
+    font-size: 3rem;
+}
+header #explore{
+    position: absolute;
+    top:500px;
+    left: 30%;
+    transform: translate(-50%);
+    height: 60px;
+    width: 200PX;
+    background-color: #9C2B1B;
+    border-radius: 20px;
+}
+header #explore:hover{
+background-color: #8f2719;
+}
+/* Navbar Styling */
+.navbar {
+    position: fixed; 
+    top: 10px; 
+    left: 50%;
+    transform: translateX(-50%);
+    background: #FADBD8;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 15px 30px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 88%;
+    max-width: 1200px;
+    z-index: 1000;
+}
+
+
+/* Logo */
+.logo {
+    height: 50px;
+}
+
+/* Menu */
+.menu {
+    display: flex;
+    flex-grow: 1;
+    justify-content: center;
+}
+
+.list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 25px;
+}
+
+.item {
+    position: relative;
+}
+
+/* Links */
+.link {
+    text-decoration: none;
+    color: black;
+    font-size: 18px;
+    padding: 10px 15px;
+    display: block;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.link:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 5px;
+    color: #A56B6B;
+}
+
+/* Dropdown Menu with Glass Effect */
+.drop-down {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
+    list-style: none;
+    padding: 10px 0;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+    min-width: 200px;
+    transition: all 0.3s ease;
+}
+
+.drop-down .item {
+    padding: 0;
+}
+
+.drop-down .link {
+    color: black;
+    padding: 10px 15px;
+    text-align: left;
+    font-size: 16px;
+}
+
+.drop-down .link:hover {
+  
+   
+    background-color:#FADBD8;
+    border-radius: 5px;
+    color: #A56B6B;
+
+}
+
+/* Show Dropdown on Hover */
+.item:hover .drop-down {
+    display: block;
+}
+
+/* Icons */
+.icons {
+    display: flex;
+    gap: 15px;
+}
+
+.icon {
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+}
+/* for the search bar  */
+
+#search-bar {
+    display: none; 
+    width: 150px; 
+    height: 30px;  
+    padding: 5px 10px;
+    font-size: 14px; 
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    outline: none;
+}
+.hamburger {
+    display: none;
+    font-size: 28px;
+    cursor: pointer;
+    color: black;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .menu {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #FADBD8;
+        border-radius: 0 0 10px 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .menu.active {
+        display: block;
+    }
+
+    .list {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+
+    .hamburger {
+        display: block;
+        margin-left: auto;
+    }
+
+    .icons {
+        display: none; /* Optional: hide icons on mobile */
+    }
+}
+
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="landing.html"><img src="logo.png" alt="Logo" class="logo"></a>
+    
+        <div class="hamburger" id="hamburger">&#9776;</div> <!-- Menu icon -->
+    
+        <div class="menu" id="nav-menu">
+            <ul class="list">
+                <li class="item"><a href="landing.html" class="link" data-i18n="nav_home">Home</a></li>
+                <li class="item">
+                    <a href="#" class="link" data-i18n="nav_category">Category</a>
+                    <ul class="drop-down">
+                        <li class="item"><a href="bracelets.html" class="link">Bracelets</a></li>
+                        <li class="item"><a href="earrings.html" class="link">Earring</a></li>
+                        <li class="item"><a href="pins.html" class="link">Pins</a></li>
+                        <li class="item"><a href="hair-accesoiresclip.html" class="link">Hair Accessories</a></li>
+                        <li class="item"><a href="crowns.html" class="link">Crowns</a></li>
+                        <li class="item"><a href="hanfupin.html" class="link">Hanfu Pin</a></li>
+                    </ul>
+                </li>
+                <li class="item"><a href="Products.html" class="link">Products</a></li>
+                <li class="item"><a href="blog.html" class="link">Blog</a></li>
+                <li class="item"><a href="about.html" class="link">About Us</a></li>
+                <li class="item"><a href="contact.html" class="link">Contact</a></li>
+            </ul>
+        </div>
+    
+        <div class="icons">
+            <!-- keep your icons here -->
+        </div>
+    </div>
+    
+    <script>
+        
+  const hamburger = document.getElementById('hamburger');
+  const navMenu = document.getElementById('nav-menu');
+
+  hamburger.addEventListener('click', () => {
+    navMenu.classList.toggle('active');
+  });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  if (searchIcon && searchBar) {
+            searchIcon.addEventListener('click', function(e) {
+                e.preventDefault();
+                searchBar.style.display = searchBar.style.display === 'block' ? 'none' : 'block';
+                if (searchBar.style.display === 'block') {
+                    searchBar.focus();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
